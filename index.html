@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Moments</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f4ec;
+  color: #29231f;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+header {
+  padding: 35px 20px;
+  background: #f8f4ec;
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+.hero {
+  padding: 65px 20px;
+  background: #29231f;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #d9c8a7;
+  letter-spacing: 3px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+.upload {
+  display: block;
+  background: #29231f;
+  color: white;
+  padding: 18px;
+  border-radius: 35px;
+  margin: 20px 0;
+  cursor: pointer;
+  font-family: Arial;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #c9b99e;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+button {
+  background: #b89965;
+  color: white;
+  border: none;
+  padding: 17px;
+  width: 100%;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#preview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+#preview img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+footer {
+  padding: 30px;
+  color: #8c806d;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WEDDING MOMENTS</div>
+  <p>EVERY MOMENT MATTERS</p>
+</header>
+
+<section class="hero">
+  <p>WELCOME TO OUR WEDDING</p>
+  <h1>Your Special Day</h1>
+  <p>SHARE THE LOVE • SHARE THE MOMENTS</p>
+</section>
+
+<div class="container">
+
+  <h2>Be Our Photographer</h2>
+
+  <p>
+    Bantu kami mengabadikan kenangan indah
+    melalui gambar yang anda ambil.
+  </p>
+
+  <input
+    type="text"
+    id="guestName"
+    placeholder="Masukkan nama anda"
+  >
+
+  <label class="upload" for="photos">
+    + Pilih Gambar
+  </label>
+
+  <input
+    type="file"
+    id="photos"
+    accept="image/*"
+    multiple
+  >
+
+  <div id="preview"></div>
+
+  <button onclick="uploadNotice()">
+    Upload Kenangan ❤️
+  </button>
+
+  <h2>Our Shared Gallery</h2>
+
+  <p>All beautiful moments in one place.</p>
+
+  <div id="gallery">
+    Gambar yang dikongsi akan dipaparkan di sini.
+  </div>
+
+</div>
+
+<footer>
+  MADE WITH LOVE • WEDDING MOMENTS
+</footer>
+
+<script>
+const photos = document.getElementById("photos");
+
+photos.addEventListener("change", function() {
+  const preview = document.getElementById("preview");
+  preview.innerHTML = "";
+
+  Array.from(this.files).forEach(file => {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+});
+
+function uploadNotice() {
+  alert("Wedding Moments sedang disediakan. Fungsi upload akan disambungkan sebentar lagi!");
+}
+</script>
+
+</body>
+</html>
